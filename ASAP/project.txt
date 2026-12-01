@@ -1,0 +1,45 @@
+Projet ASAP 
+
+ 
+
+Lien vers prototype : https://prototype-asap.vercel.app/  
+
+Lien vers Trello : https://trello.com/invite/b/6b0d8d8927a544af509aa08c/ATTI325c0a9a1f1a2e88fff6a140ac761ddd8DFCADB1/gestion-de-projet 
+
+Développement 
+
+On avance une story à la fois, dans l'ordre du backlog,. Chaque story est écrite avec ses règles et ses contraintes, puis testée seule avant d'être intégrée. 
+
+• Intégration continue : chaque modification est intégrée sur la branche principale et vérifiée par des tests automatiques. 
+
+• Environnements : développement, puis recette, puis production ; aucune modification n'est faite directement en production pendant le développement. 
+
+Déploiement 
+
+Le passage en production se fait par lots, après validation en recette. Pas besoin de lancer en prod le script donc le premier déploiement se fera avec l’interface graphique (v0.2.0). 
+
+• Avant chaque mise en production : vérification de l’intégralité des tests. 
+
+• Chaque lot porte une version (v0.1.0, v0.2.0, v0.3.0) et fait l'objet d'un journal des changements. 
+
+• Sauvegarde de chaque version afin de pouvoir effectuer des rollback. 
+
+Retour d'expérience 
+
+Après chaque lot, on compare le résultat obtenu à l'objectif mesuré, puis on recueille le retour des techniciens qui utilisent ASAP. 
+
+• Mesures : nombre d'utilisateurs traités, durée d'exécution, erreurs de droits, demandes incomplètes. 
+
+• Collecte : observation des techniciens, points ouverts et anomalies remontées pendant l'usage réel. 
+
+• Décisions : corriger, ajuster le backlog ou réorienter le lot suivant ; si le besoin a changé, on repasse par la discovery. 
+
+Suivi en production 
+
+Une fois le script en service, on surveille les indicateurs et on garde une trace de chaque exécution. 
+
+• Indicateurs : 100 utilisateurs modifiés en 1 lancement, temps inférieur à 2 minutes, 0 erreur de droits, demandes complètes. 
+
+• Journal : utilisateur concerné, espace ciblé, type de droits. 
+
+• Alertes : échec d'un lot, droits incohérents, temps dépassé. 
