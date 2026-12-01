@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAP — Modification en masse des droits Confluence</title>
+<style>
+  :root{
+    --blue:#004B87; --blue2:#0B6BB0; --ink:#1F2933; --muted:#66788A;
+    --line:#D8E1E8; --bg:#F4F7F9; --card:#FFFFFF; --ok:#2E7D32; --warn:#B26A00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--blue);color:#fff;padding:16px 32px;display:flex;align-items:center;gap:18px}
+  .logo{font-weight:800;font-size:22px;letter-spacing:1px;background:#fff;color:var(--blue);padding:6px 12px;border-radius:4px}
+  .htitle{font-size:16px;font-weight:600}
+  .hsub{font-size:13px;opacity:.85;margin-top:2px}
+  .huser{margin-left:auto;font-size:13px;opacity:.9}
+  .stepper{display:flex;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:0 32px}
+  .step{padding:14px 22px;font-size:14px;color:var(--muted);border-bottom:3px solid transparent}
+  .step.active{color:var(--blue);font-weight:700;border-bottom-color:var(--blue)}
+  .step.done{color:var(--ok)}
+  main{max-width:1080px;margin:28px auto;padding:0 24px}
+  section.screen{display:none}
+  section.screen.active{display:block}
+  h2{font-size:22px;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 22px;font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .card h3{margin:0 0 14px;font-size:16px;color:var(--blue)}
+  .toolbar{display:flex;gap:10px;margin-bottom:12px}
+  button{font-family:inherit;font-size:14px;border-radius:5px;cursor:pointer;padding:9px 16px;border:1px solid var(--blue);background:#fff;color:var(--blue)}
+  button:hover{background:#EEF5FA}
+  button.primary{background:var(--blue);color:#fff}
+  button.primary:hover{background:var(--blue2)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .list{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
+  .item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:5px;background:#fff;cursor:pointer}
+  .item:hover{background:#F7FAFC}
+  .item input{width:16px;height:16px;accent-color:var(--blue)}
+  .item small{display:block;color:var(--muted);margin-top:2px}
+  .counter{margin-top:12px;font-size:13px;color:var(--muted)}
+  .actions{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+  .radio-group{display:flex;flex-direction:column;gap:10px}
+  .radio{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:5px;cursor:pointer}
+  .radio:hover{background:#F7FAFC}
+  .radio input{accent-color:var(--blue);margin-top:3px}
+  .radio b{display:block;font-size:14px}
+  .radio span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+  th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+  th{background:#EEF3F7;color:var(--blue);font-weight:600}
+  .badge{display:inline-block;padding:3px 8px;border-radius:12px;background:#E7F0F7;color:var(--blue);font-size:12px}
+  .notice{padding:12px 14px;border-radius:5px;background:#E8F5E9;color:var(--ok);border:1px solid #C8E6C9;margin-bottom:16px;font-weight:600}
+  .audit{margin-top:20px}
+  .progress{height:8px;background:#E3EAF0;border-radius:4px;overflow:hidden;margin:14px 0}
+  .progress > div{height:100%;width:0;background:var(--blue);transition:width .2s}
+  .muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ASAP</div>
+  <div>
+    <div class="htitle">Modification en masse des droits Confluence</div>
+    <div class="hsub">Sanofi — outil interne des techniciens informatiques · spécification des écrans R1/R2 · exemple : espaces Confluence</div>
+  </div>
+  <div class="huser">Technicien IT · démonstration</div>
+</header>
+<div class="stepper">
+  <div class="step active" id="s1">1 · Utilisateurs &amp; espaces</div>
+  <div class="step" id="s2">2 · Type de droits</div>
+  <div class="step" id="s3">3 · Récapitulatif &amp; exécution</div>
+</div>
+
+<main>
+  <!-- ÉCRAN 1 -->
+  <section class="screen active" id="screen1">
+    <h2>Sélection des utilisateurs et des espaces</h2>
+    <p class="lead">Choisissez les collaborateurs concernés et les espaces Confluence sur lesquels appliquer la modification.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Utilisateurs</h3>
+        <div class="toolbar">
+          <button onclick="selectAll('users',true)">Tout sélectionner</button>
+          <button onclick="selectAll('users',false)">Tout désélectionner</button>
+        </div>
+        <div class="list" id="userList"></div>
+        <div class="counter" id="userCount"></div>
+      </div>
+      <div class="card">
+        <h3>Espaces Confluence</h3>
+        <div class="toolbar">
+          <button onclick="selectAll('spaces',true)">Tout sélectionner</button>
+          <button onclick="selectAll('spaces',false)">Tout désélectionner</button>
+        </div>
+        <div class="list" id="spaceList"></div>
+        <div class="counter" id="spaceCount"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="muted">Au moins un utilisateur et un espace sont nécessaires.</span>
+      <button class="primary" id="next1" disabled onclick="go(2)">Continuer</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 2 -->
+  <section class="screen" id="screen2">
+    <h2>Choix de l'action et du type de droits</h2>
+    <p class="lead">Définissez ce que le lot doit appliquer à chaque couple utilisateur / espace.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Action à réaliser</h3>
+        <div class="radio-group" id="actionGroup"></div>
+      </div>
+      <div class="card">
+        <h3>Type de droits</h3>
+        <div class="radio-group" id="rightGroup"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Aperçu du lot</h3>
+      <div id="preview" class="muted"></div>
+    </div>
+    <div class="actions">
+      <button onclick="go(1)">Retour</button>
+      <button class="primary" onclick="go(3)">Vérifier le récapitulatif</button>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 3 -->
+  <section class="screen" id="screen3">
+    <h2>Récapitulatif et exécution</h2>
+    <p class="lead">Vérifiez les modifications avant de lancer le job. Chaque ligne sera tracée dans le compte client.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Utilisateur</th><th>Espace Confluence</th><th>Action</th><th>Droit</th><th>Statut</th></tr></thead>
+        <tbody id="recapBody"></tbody>
+      </table>
+      <div class="progress" id="progressBox" style="display:none"><div id="progressBar"></div></div>
+      <div id="result"></div>
+      <div class="actions">
+        <button onclick="go(2)">Retour</button>
+        <button class="primary" id="launch" onclick="launch()">Lancer la modification</button>
+        <button id="reset" style="display:none" onclick="resetAll()">Nouvelle modification</button>
+      </div>
+    </div>
+    <div class="card audit" id="auditCard" style="display:none">
+      <h3>Journal d'audit — traçabilité</h3>
+      <table>
+        <thead><tr><th>Date / heure</th><th>Utilisateur</th><th>Espace</th><th>Modification</th><th>Résultat</th></tr></thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const users = [
+  {id:'u1', name:'Marie Dupont', role:'Collaboratrice — RH'},
+  {id:'u2', name:'Karim Benali', role:'Collaborateur — Projet X'},
+  {id:'u3', name:'Sophie Martin', role:'Collaboratrice — Qualité'},
+  {id:'u4', name:'Luc Petit', role:'Collaborateur — Finance'},
+  {id:'u5', name:'Anna Leroy', role:'Collaboratrice — IT Support'}
+];
+const spaces = [
+  {id:'s1', name:'Espace RH', desc:'Procédures et documents RH'},
+  {id:'s2', name:'Espace Projet X', desc:'Documentation du projet'},
+  {id:'s3', name:'Espace Qualité', desc:'Procédures qualité'},
+  {id:'s4', name:'Espace Finance', desc:'Notes et suivis budgétaires'}
+];
+const actions = [
+  {id:'add', label:'Ajouter des droits', desc:'Le droit n\'existe pas encore pour l\'utilisateur.'},
+  {id:'remove', label:'Retirer des droits', desc:'Supprimer un droit existant.'},
+  {id:'change', label:'Modifier le type de droits', desc:'Changer le niveau, par exemple passer en écriture.'}
+];
+const rights = [
+  {id:'read', label:'Lecture seule', desc:'Consulter les pages sans les modifier.'},
+  {id:'write', label:'Écriture', desc:'Créer et modifier les pages.'},
+  {id:'admin', label:'Administration', desc:'Gérer les droits et les paramètres de l\'espace.'}
+];
+const sel = { users:new Set(), spaces:new Set(), action:'add', right:'write' };
+const $ = id => document.getElementById(id);
+
+function renderLists(){
+  $('userList').innerHTML = users.map(u=>`<label class="item"><input type="checkbox" value="${u.id}" onchange="toggle('users',this)"><span>${u.name}<small>${u.role}</small></span></label>`).join('');
+  $('spaceList').innerHTML = spaces.map(s=>`<label class="item"><input type="checkbox" value="${s.id}" onchange="toggle('spaces',this)"><span>${s.name}<small>${s.desc}</small></span></label>`).join('');
+  $('actionGroup').innerHTML = actions.map(a=>`<label class="radio"><input type="radio" name="action" value="${a.id}" ${a.id===sel.action?'checked':''} onchange="sel.action=this.value;updatePreview()"><span><b>${a.label}</b><span>${a.desc}</span></span></label>`).join('');
+  $('rightGroup').innerHTML = rights.map(r=>`<label class="radio"><input type="radio" name="right" value="${r.id}" ${r.id===sel.right?'checked':''} onchange="sel.right=this.value;updatePreview()"><span><b>${r.label}</b><span>${r.desc}</span></span></label>`).join('');
+  updateCounts(); updatePreview();
+}
+function toggle(kind, el){ el.checked ? sel[kind].add(el.value) : sel[kind].delete(el.value); updateCounts(); updatePreview(); }
+function selectAll(kind, on){
+  const src = kind==='users'?users:spaces;
+  src.forEach(x=> on ? sel[kind].add(x.id) : sel[kind].delete(x.id));
+  document.querySelectorAll(`#${kind==='users'?'userList':'spaceList'} input`).forEach(i=>i.checked=on);
+  updateCounts(); updatePreview();
+}
+function updateCounts(){
+  $('userCount').textContent = `${sel.users.size} utilisateur(s) sélectionné(s)`;
+  $('spaceCount').textContent = `${sel.spaces.size} espace(s) sélectionné(s)`;
+  $('next1').disabled = !(sel.users.size && sel.spaces.size);
+}
+function labelOf(list,id){ const x=list.find(a=>a.id===id); return x?x.label||x.name:''; }
+function pairs(){ const out=[]; sel.users.forEach(u=>sel.spaces.forEach(s=>out.push([u,s]))); return out; }
+function updatePreview(){
+  const p=pairs().length;
+  $('preview').innerHTML = `<b>${p}</b> modification(s) prévue(s) · action : <span class="badge">${labelOf(actions,sel.action)}</span> · droit : <span class="badge">${labelOf(rights,sel.right)}</span>`;
+}
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('screen'+n).classList.add('active');
+  for(let i=1;i<=3;i++){ const st=$('s'+i); st.classList.toggle('active',i===n); st.classList.toggle('done',i<n); }
+  if(n===2) updatePreview();
+  if(n===3) buildRecap();
+  window.scrollTo(0,0);
+}
+function buildRecap(){
+  $('recapBody').innerHTML = pairs().map(([u,s])=>{
+    const un=users.find(x=>x.id===u).name, sn=spaces.find(x=>x.id===s).name;
+    return `<tr><td>${un}</td><td>${sn}</td><td>${labelOf(actions,sel.action)}</td><td>${labelOf(rights,sel.right)}</td><td><span class="badge">En attente</span></td></tr>`;
+  }).join('');
+  $('result').innerHTML=''; $('progressBox').style.display='none'; $('auditCard').style.display='none';
+  $('launch').style.display=''; $('launch').disabled=false; $('reset').style.display='none';
+}
+function launch(){
+  const btn=$('launch'); btn.disabled=true; btn.textContent='Traitement…';
+  $('progressBox').style.display='block'; let pct=0;
+  const timer=setInterval(()=>{
+    pct+=20; $('progressBar').style.width=pct+'%';
+    if(pct>=100){
+      clearInterval(timer);
+      const now=new Date().toLocaleString('fr-FR');
+      const p=pairs();
+      document.querySelectorAll('#recapBody tr').forEach(tr=>tr.lastElementChild.innerHTML='<span class="badge" style="background:#E8F5E9;color:#2E7D32">Succès</span>');
+      $('result').innerHTML=`<div class="notice">Le job s'est bien effectué : ${p.length} modification(s) appliquée(s). Traçabilité enregistrée dans le compte client.</div>`;
+      $('auditBody').innerHTML=p.map(([u,s])=>`<tr><td>${now}</td><td>${users.find(x=>x.id===u).name}</td><td>${spaces.find(x=>x.id===s).name}</td><td>${labelOf(actions,sel.action)} — ${labelOf(rights,sel.right)}</td><td>Job effectué</td></tr>`).join('');
+      $('auditCard').style.display='block';
+      btn.style.display='none'; $('reset').style.display='';
+    }
+  },180);
+}
+function resetAll(){
+  sel.users.clear(); sel.spaces.clear(); sel.action='add'; sel.right='write';
+  document.querySelectorAll('input[type=checkbox]').forEach(i=>i.checked=false);
+  renderLists(); go(1);
+}
+renderLists();
+</script>
+</body>
+</html>
